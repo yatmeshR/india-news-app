@@ -357,7 +357,24 @@ class _FeedSkeleton extends ConsumerWidget {
     final scheme = Theme.of(context).colorScheme;
     return Semantics(
       label: s('loading'),
-      child: Padding(
+      child: Stack(alignment: Alignment.center, children: [
+        _skeletonCard(scheme),
+        Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: scheme.surface,
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(color: scheme.outlineVariant),
+          ),
+          child: const PulsingLogo(size: 56),
+        ),
+      ]),
+    );
+  }
+
+  Widget _skeletonCard(ColorScheme scheme) {
+    return Builder(builder: (context) {
+      return Padding(
         padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
         child: DecoratedBox(
           decoration: BoxDecoration(
@@ -386,7 +403,7 @@ class _FeedSkeleton extends ConsumerWidget {
             ]),
           ),
         ),
-      ),
-    );
+      );
+    });
   }
 }

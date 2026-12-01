@@ -22,6 +22,53 @@ class AppLogo extends StatelessWidget {
       );
 }
 
+/// Logo that gently pulses; used on loading screens. Static when animations are disabled.
+class PulsingLogo extends StatefulWidget {
+  const PulsingLogo({super.key, this.size = 56});
+  final double size;
+
+  @override
+  State<PulsingLogo> createState() => _PulsingLogoState();
+}
+
+class _PulsingLogoState extends State<PulsingLogo> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  );
+  late final Animation<double> _t = CurvedAnimation(parent: _c, curve: Curves.easeInOut);
+  bool _started = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final reduce = MediaQuery.disableAnimationsOf(context);
+    if (reduce) {
+      _c.stop();
+      _started = false;
+    } else if (!_started) {
+      _c.repeat(reverse: true);
+      _started = true;
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+        animation: _t,
+        child: AppLogo(size: widget.size),
+        builder: (context, child) => Opacity(
+          opacity: .75 + .25 * _t.value,
+          child: Transform.scale(scale: .9 + .1 * _t.value, child: child),
+        ),
+      );
+}
+
 /// Brand wordmark used in the feed top bar and splash.
 class Wordmark extends StatelessWidget {
   const Wordmark({super.key, this.size = 24});
