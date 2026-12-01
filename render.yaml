@@ -17,3 +17,9 @@ services:
         value: newsapp
       - key: RETENTION_DAYS
         value: "14"
+      - key: ADMIN_TOKEN
+        sync: false # long random string; protects POST /v1/admin/notify
+      - key: FCM_PROJECT_ID
+        value: news-app-eb57a # Firebase project id (not a secret)
+      - key: FCM_SERVICE_ACCOUNT_JSON
+        sync: false # contents of the Firebase service-account key file

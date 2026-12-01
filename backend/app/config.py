@@ -10,5 +10,10 @@ class Settings(BaseSettings):
     summary_words: int = 60
     cors_origins: str = "*"
 
+    # Breaking-news push (Firebase Cloud Messaging). Leave empty to disable.
+    admin_token: str = ""
+    fcm_project_id: str = ""
+    fcm_service_account_json: str = ""  # whole service-account key file as one JSON string
+
 
 settings = Settings()

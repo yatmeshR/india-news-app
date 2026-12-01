@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .config import settings
 from .db import ensure_indexes, make_client
-from .routers import articles, meta
+from .routers import admin, articles, meta
 
 logging.basicConfig(level=logging.INFO)
 log = logging.getLogger("newsapp")
@@ -32,3 +32,4 @@ app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["GET"],
 
 app.include_router(meta.router)
 app.include_router(articles.router, prefix="/v1")
+app.include_router(admin.router, prefix="/v1/admin")

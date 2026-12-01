@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/l10n/languages.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/news_theme.dart';
+import 'state/push_provider.dart';
 import 'state/settings_provider.dart';
 
 class NewsApp extends ConsumerWidget {
@@ -13,6 +14,7 @@ class NewsApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
+    ref.watch(pushSyncProvider);
     final lang = ref.watch(settingsProvider.select((s) => s.language));
     final mode = ref.watch(settingsProvider.select((s) => s.themeMode));
     final textSize = ref.watch(settingsProvider.select((s) => s.textSize));
@@ -21,6 +23,7 @@ class NewsApp extends ConsumerWidget {
       title: 'News App',
       debugShowCheckedModeBanner: false,
       routerConfig: router,
+      scaffoldMessengerKey: rootMessengerKey,
       themeMode: mode,
       theme: NewsTheme.build(brightness: Brightness.light, languageCode: lang),
       darkTheme: NewsTheme.build(brightness: Brightness.dark, languageCode: lang),

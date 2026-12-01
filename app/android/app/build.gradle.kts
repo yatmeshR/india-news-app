@@ -42,3 +42,8 @@ android {
 flutter {
     source = "../.."
 }
+
+// Firebase (push notifications). Builds without google-services.json still work; push is just off.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+}

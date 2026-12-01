@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/router/app_router.dart';
+import '../../state/push_provider.dart';
 import '../../state/settings_provider.dart';
 
 /// The Paper app icon (assets/images/logo.svg).
@@ -132,6 +133,12 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
       if (!mounted) return;
       final onboarded = ref.read(settingsProvider).onboarded;
       context.go(onboarded ? Routes.feed : Routes.welcome);
+      // App was launched by tapping a breaking-news notification: open that story on top of the feed.
+      final pending = ref.read(pendingArticleIdProvider);
+      if (onboarded && pending != null) {
+        ref.read(pendingArticleIdProvider.notifier).state = null;
+        context.push(Routes.article(pending));
+      }
     });
   }
 

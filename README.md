@@ -57,3 +57,25 @@ The live API is on Render's free plan: after ~15 min idle the first request take
 
 Debug builds fall back to three bundled sample stories when the API is unreachable and nothing is
 cached; release builds show the error state instead (`--dart-define=SAMPLE_FALLBACK=true` overrides).
+
+## Breaking-news push (Firebase Cloud Messaging, free)
+
+Devices subscribe to a topic per language (`breaking-en`, `breaking-hi`, `breaking-mr`) when the user
+turns on *Breaking news*; the API sends to that topic. Nothing is sent automatically: an editor
+triggers it per story.
+
+1. **Firebase**: create a project, add an Android app with id `in.newsapp.news_app`, and save
+   `google-services.json` as `app/android/app/google-services.json`. Without it the app builds and
+   runs; push is simply off.
+2. **Backend** (Render env vars): `ADMIN_TOKEN` (long random string), `FCM_PROJECT_ID`, and
+   `FCM_SERVICE_ACCOUNT_JSON` (Firebase console > Project settings > Service accounts > generate key;
+   paste the whole file).
+3. **Send** (use an article `id` from `/v1/feed`):
+
+```powershell
+curl -X POST https://india-news-api.onrender.com/v1/admin/notify `
+  -H "X-Admin-Token: $env:ADMIN_TOKEN" -H "Content-Type: application/json" `
+  -d '{\"article_id\": \"<id>\"}'
+```
+
+Re-sending the same story needs `"force": true`. Tapping the notification opens that story in the app.
